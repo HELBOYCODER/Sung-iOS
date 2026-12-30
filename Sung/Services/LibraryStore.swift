@@ -254,8 +254,6 @@ final class LibraryStore: ObservableObject {
                     if let value = item.stringValue, !value.isEmpty { artist = value }
                 case .commonKeyAlbumName:
                     if let value = item.stringValue, !value.isEmpty { album = value }
-                case .commonKeyGenre:
-                    if let value = item.stringValue, !value.isEmpty { genre = value }
                 case .commonKeyArtwork:
                     if let data = item.dataValue { artwork = data }
                     else if let data = item.value as? Data { artwork = data }
@@ -263,6 +261,19 @@ final class LibraryStore: ObservableObject {
                     if let value = item.stringValue { year = Int(value.prefix(4)) }
                 default:
                     break
+                }
+            }
+        }
+        // Genre lives in ID3 / iTunes tags, not in the common keys. Match by identifier
+        // raw value (id3/TCON, iTunes/gnre, …) so no tag-specific constant is needed.
+        if genre == nil, let all = try? await asset.load(.metadata) {
+            for item in all {
+                let raw = (item.identifier?.rawValue ?? "").lowercased()
+                if raw.contains("genre") || raw.contains("tcon") || raw.contains("gnre") {
+                    if let value = item.stringValue, !value.isEmpty {
+                        genre = value
+                        break
+                    }
                 }
             }
         }
