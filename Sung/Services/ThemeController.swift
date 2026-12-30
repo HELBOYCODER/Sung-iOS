@@ -107,6 +107,7 @@ enum ColorExtractor {
 
 /// Holds the current accent. Settings choose whether it is plain, from the cover, or the
 /// person's own colour (upstream `Colour`).
+@MainActor
 final class ThemeController: ObservableObject {
     static let shared = ThemeController()
 

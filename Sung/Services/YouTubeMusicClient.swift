@@ -164,8 +164,7 @@ final class YouTubeMusicClient {
 
     private func runsTexts(_ flex: [[String: Any]], index: Int) -> [String]? {
         guard index >= 0, index < flex.count,
-              let column = flex[index] as? [String: Any],
-              let renderer = column["musicResponsiveListItemFlexColumnRenderer"] as? [String: Any],
+              let renderer = flex[index]["musicResponsiveListItemFlexColumnRenderer"] as? [String: Any],
               let text = renderer["text"] as? [String: Any] else { return nil }
         if let runs = text["runs"] as? [[String: Any]] {
             return runs.compactMap { $0["text"] as? String }

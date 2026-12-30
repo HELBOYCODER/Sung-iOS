@@ -109,7 +109,7 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Playing Page") {
+            Section {
                 Picker("Stage", selection: $settings.data.scene) {
                     ForEach(StageScene.allCases) { scene in
                         Text(scene.label).tag(scene)
@@ -135,11 +135,13 @@ struct SettingsView: View {
                         Text(season.label).tag(season)
                     }
                 }
+            } header: {
+                Text("Playing Page")
             } footer: {
                 Text("Stages follow Scene / Backdrop / Season in sung-model::stage: Cover, Records, Words, Horizon, Wide; Quiet, Drift, blurred Cover or Black behind.")
             }
 
-            Section("Lyrics") {
+            Section {
                 Toggle("Ask lrclib.net for lyrics the other sources do not have", isOn: $settings.data.onlineLyrics)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Lyrics size \(Int(settings.data.lyricsSize))")
@@ -169,6 +171,8 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.borderless)
                 }
+            } header: {
+                Text("Lyrics")
             } footer: {
                 Text("Word-timed enhanced LRC (<mm:ss.xx>word) is highlighted word by word; line-timed LRC line by line. lrclib.net results prefer timings matching the song length within 2 seconds.")
             }

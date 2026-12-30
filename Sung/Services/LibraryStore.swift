@@ -235,15 +235,14 @@ final class LibraryStore: ObservableObject {
         var genre: String? = nil
         var year: Int? = nil
         var artwork: Data? = nil
-        var trackNumber: Int? = nil
-        var discNumber: Int? = nil
+        let trackNumber: Int? = nil
+        let discNumber: Int? = nil
 
-        let duration: Double? = {
-            guard let cm = try? await asset.load(.duration) else { return nil }
+        var duration: Double? = nil
+        if let cm = try? await asset.load(.duration) {
             let seconds = CMTimeGetSeconds(cm)
-            guard seconds.isFinite, seconds > 0 else { return nil }
-            return seconds
-        }()
+            if seconds.isFinite, seconds > 0 { duration = seconds }
+        }
         if let metadata = try? await asset.load(.commonMetadata) {
             for item in metadata {
                 guard let key = item.commonKey else { continue }

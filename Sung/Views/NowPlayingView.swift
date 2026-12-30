@@ -489,7 +489,7 @@ struct NowPlayingView: View {
     private var sleepMenu: some View {
         Menu {
             Button("Off") {
-                engine.setSleepTimer(nil)
+                engine.setSleepTimer(minutes: nil)
             }
             Button("15 minutes") {
                 engine.setSleepTimer(minutes: 15)
