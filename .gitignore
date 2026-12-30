@@ -1,0 +1,12 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+Sung.xcodeproj/
+Payload/
+*.ipa
+build.log
+
+__pycache__/
+*.pyc
