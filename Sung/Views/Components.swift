@@ -231,6 +231,7 @@ struct TrackRow: View {
             Label("Add to Queue", systemImage: "text.badge.plus")
         }
         Button {
+            library.ensureTrack(track)
             library.toggleLike(track.id)
         } label: {
             Label(library.isLiked(track.id) ? "Unlike" : "Like", systemImage: library.isLiked(track.id) ? "heart.slash" : "heart")
@@ -238,6 +239,7 @@ struct TrackRow: View {
         Menu {
             ForEach(1...5, id: \.self) { star in
                 Button(String(repeating: "★", count: star) + String(repeating: "☆", count: 5 - star)) {
+                    library.ensureTrack(track)
                     library.setStars(track.id, star)
                 }
             }
@@ -254,6 +256,7 @@ struct TrackRow: View {
             } else {
                 ForEach(manual) { playlist in
                     Button(playlist.title) {
+                        library.ensureTrack(track)
                         library.addTrack(track.id, toPlaylist: playlist.id)
                     }
                 }
@@ -270,6 +273,7 @@ struct TrackRow: View {
             }
         } else {
             Button {
+                library.ensureTrack(track)
                 library.addNotForMeSong(track.id)
             } label: {
                 Label("Not for me (skip in autoplay)", systemImage: "nosign")

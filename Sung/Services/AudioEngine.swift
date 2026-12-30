@@ -191,6 +191,7 @@ final class AudioEngine: NSObject, ObservableObject {
 
     func play(track: Track, in list: [Track]? = nil) {
         configureAudioSession()
+        library?.ensureTrack(track)
         if let list = list, !list.isEmpty {
             queue = list
             currentIndex = list.firstIndex(where: { $0.id == track.id }) ?? 0
@@ -206,6 +207,7 @@ final class AudioEngine: NSObject, ObservableObject {
     func playAll(_ tracks: [Track], startAt index: Int = 0, shuffled: Bool = false) {
         guard !tracks.isEmpty else { return }
         configureAudioSession()
+        library?.ensureTracks(tracks)
         let startTrack = tracks[max(0, min(index, tracks.count - 1))]
         var list = tracks
         if shuffled {
@@ -230,6 +232,7 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func addToQueue(_ track: Track) {
+        library?.ensureTrack(track)
         if queue.isEmpty {
             queue = [track]
             currentIndex = 0
@@ -239,6 +242,7 @@ final class AudioEngine: NSObject, ObservableObject {
     }
 
     func playNext(_ track: Track) {
+        library?.ensureTrack(track)
         if queue.isEmpty {
             queue = [track]
             currentIndex = 0
@@ -500,6 +504,7 @@ final class AudioEngine: NSObject, ObservableObject {
 
         let track = queue[index]
         currentTrack = track
+        library?.ensureTrack(track)
         statusMessage = nil
         isLoading = true
         currentTime = 0

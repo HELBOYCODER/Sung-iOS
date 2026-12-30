@@ -587,21 +587,18 @@ struct ServerBrowserView: View {
                 statusText = "Connected as \(config.username)"
                 albums = try await client.getAlbumList2(type: "newest", size: 60)
                 songs = try await client.getRandomSongs(size: 20)
-                library.upsert(songs)
             case .jellyfin:
                 let session = try await servers.jellyfinSession(for: config)
                 let client = servers.jellyfinClient(for: config)
                 statusText = "Signed in · user \(session.userID.prefix(8))"
                 albums = try await client.albums(token: session.token, userID: session.userID)
                 songs = try await client.recentAudio(token: session.token, userID: session.userID)
-                library.upsert(songs)
             case .cider:
                 let client = servers.ciderClient(for: config)
                 try await client.active()
                 let storefront = await client.storefront()
                 statusText = "Cider reachable · storefront \(storefront) · Apple Music plays on the Cider computer"
                 songs = try await client.librarySongs()
-                library.upsert(songs)
             }
         } catch {
             errorText = error.localizedDescription
@@ -620,7 +617,6 @@ struct ServerBrowserView: View {
             let storefront = await client.storefront()
             let found = try await client.searchSongs(term: term, storefront: storefront)
             searchResults = found
-            library.upsert(found)
         } catch {
             errorText = error.localizedDescription
         }
@@ -743,12 +739,10 @@ struct ServerAlbumView: View {
             case .navidrome:
                 let result = try await servers.navidromeClient(for: config).getAlbum(id: album.id)
                 tracks = result.tracks
-                library.upsert(result.tracks)
             case .jellyfin:
                 let session = try await servers.jellyfinSession(for: config)
                 let list = try await servers.jellyfinClient(for: config).albumTracks(albumID: album.id, token: session.token, userID: session.userID)
                 tracks = list
-                library.upsert(list)
             default:
                 break
             }

@@ -248,7 +248,6 @@ struct SearchView: View {
                 if Task.isCancelled { return }
                 songs = found
                 albums = []
-                library.upsert(found)
             case .server(let id):
                 guard let config = servers.server(id: id) else {
                     throw SungError.message("That server is no longer connected")
@@ -259,14 +258,12 @@ struct SearchView: View {
                     if Task.isCancelled { return }
                     songs = result.songs
                     albums = result.albums
-                    library.upsert(result.songs)
                 case .jellyfin:
                     let session = try await servers.jellyfinSession(for: config)
                     let result = try await servers.jellyfinClient(for: config).search(query: trimmed, token: session.token, userID: session.userID)
                     if Task.isCancelled { return }
                     songs = result.songs
                     albums = result.albums
-                    library.upsert(result.songs)
                 case .cider:
                     let client = servers.ciderClient(for: config)
                     let storefront = await client.storefront()
@@ -274,7 +271,6 @@ struct SearchView: View {
                     if Task.isCancelled { return }
                     songs = found
                     albums = []
-                    library.upsert(found)
                 }
             }
         } catch is CancellationError {

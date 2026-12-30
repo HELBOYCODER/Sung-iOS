@@ -98,6 +98,25 @@ final class LibraryStore: ObservableObject {
         save()
     }
 
+    /// Adds a remote track to the library only if it is not there yet (used when a song from
+    /// a server or YouTube is played, liked, rated or put in a playlist).
+    func ensureTrack(_ track: Track) {
+        if self.track(id: track.id) == nil {
+            tracks.append(track)
+            save()
+        }
+    }
+
+    func ensureTracks(_ list: [Track]) {
+        let existing = Set(tracks.map { $0.id })
+        var changed = false
+        for item in list where !existing.contains(item.id) {
+            tracks.append(item)
+            changed = true
+        }
+        if changed { save() }
+    }
+
     func deleteTrack(_ track: Track) {
         if track.source == .local {
             if let file = track.fileName {
