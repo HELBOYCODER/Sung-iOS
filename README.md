@@ -2,6 +2,8 @@
 
 **A native iPhone port of [Sung](https://github.com/yappologistic/Sung) — music from your files, your servers and YouTube Music, with synchronized lyrics, star ratings, smart playlists and stages.**
 
+> **Unofficial.** Sung-iOS is an independent, unofficial port, not affiliated with or endorsed by the original Sung project. Questions, issues and requests about this app belong in this repository — not in the upstream project.
+
 | | |
 |---|---|
 | **App version** | **1.1.0** (build 1) — aligned with upstream Sung `v1.1.0` (workspace `Cargo.toml` version `1.1.0`, tag `v1.1.0`, 28 December 2026, commit `013f17da`) |
